@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Mumbai Games - Agency</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background: #f4f7fb;
+      color: #1e293b;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      background: #f4f7fb;
+      padding-bottom: calc(95px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+    @media (min-width: 600px) {
+      body { background: #e2e8f0; }
+      .app-shell { max-width: 480px; margin: 0 auto; box-shadow: 0 0 25px rgba(0,0,0,0.1); }
+    }
+    .hidden { display: none !important; }
+
+    /* Top White Header */
+    .top-bar {
+      background: #ffffff;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .top-title { font-size: 17px; font-weight: 700; color: #0f172a; }
+    .filter-icon { color: #2563eb; font-size: 18px; cursor: pointer; }
+
+    /* Blue Commission Banner */
+    .comm-banner {
+      background: linear-gradient(180deg, #3b82f6 0%, #60a5fa 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 16px 46px;
+    }
+    .comm-num { font-size: 32px; font-weight: 800; line-height: 1.1; }
+    .comm-pill {
+      background: #ffffff;
+      color: #2563eb;
+      display: inline-block;
+      padding: 5px 18px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 8px 0 6px;
+    }
+    .comm-sub { font-size: 12px; opacity: 0.92; }
+
+    /* Overlapping Direct & Team Subordinates Card */
+    .sub-card {
+      background: #ffffff;
+      margin: -30px 12px 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .sub-head-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #3b82f6;
+      color: #ffffff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 6px;
+    }
+    .sub-head-row div:first-child {
+      border-right: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .sub-body-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 14px 8px;
+      text-align: center;
+    }
+    .sub-col:first-child {
+      border-right: 1px solid #f1f5f9;
+    }
+    .stat-item {
+      margin-bottom: 12px;
+    }
+    .stat-item:last-child { margin-bottom: 0; }
+    .stat-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      display: block;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: #64748b;
+      line-height: 1.3;
+    }
+
+    /* Invitation Link Button */
+    .btn-wrap { padding: 4px 16px 12px; }
+    .btn-blue {
+      width: 100%;
+      background: linear-gradient(90deg, #4285f4, #2563eb);
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Menu Rows */
+    .menu-row {
+      background: #ffffff;
+      margin: 8px 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: #1e293b;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+    }
+    .menu-left { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+    .menu-icon { font-size: 18px; color: #2563eb; }
+    .code-copy { font-weight: 700; color: #334155; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+
+    /* Promotion Data Summary Card */
+    .promo-data-card {
+      background: #ffffff;
+      margin: 12px;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+    .pd-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 8px;
+      text-align: center;
+    }
+    .pd-grid div strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .pd-grid div span {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* 5-Tab Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid #e2e8f0;
+      z-index: 40;
+    }
+    .nav-item {
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      text-decoration: none;
+    }
+    .nav-item.active {
+      color: #2563eb;
+      font-weight: 700;
+    }
+    .center-wheel {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      margin: -24px auto 2px;
+      border: 3px solid #fff;
+    }
+
+    /* Share Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .link-box {
+      background: #f1f5f9;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin: 12px 0;
+      word-break: break-all;
+      border: 1px dashed #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top White Header -->
+    <div class="top-bar">
+      <span style="width:20px;"></span>
+      <div class="top-title">Agency</div>
+      <span class="filter-icon" onclick="alert('Subordinate filter records')">📊</span>
+    </div>
+
+    <!-- Blue Commission Banner -->
+    <div class="comm-banner">
+      <div class="comm-num">0</div>
+      <div class="comm-pill">Yesterday's total commission</div>
+      <div class="comm-sub">Upgrade the level to increase commission income</div>
+    </div>
+
+    <!-- Direct & Team Subordinates Card -->
+    <div class="sub-card">
+      <div class="sub-head-row">
+        <div>👤 Direct subordinates</div>
+        <div>👥 Team subordinates</div>
+      </div>
+      <div class="sub-body-grid">
+        <div class="sub-col">
+          <div class="stat-item"><span class="stat-val" id="dirReg">0</span><span class="stat-lbl">Number of register</span></div>
+          <div class="stat-item"><span class="stat-val">0</span><span class="stat-lbl">Deposit number</span></div>
+          <div class="stat-item"><span class="stat-val" style="color:#f97316;">0</span><span class="stat-lbl">Deposit amount</span></div>
+          <div class="stat-item"><span class="stat-val" id="dirFirstDep">0</span><span class="stat-lbl">Number of people making first deposit</span></div>
+        </div>
+        <div class="sub-col">
+          <div class="stat-item"><span class="stat-val">0</span><span class="stat-lbl">Number of register</span></div>
+          <div class="stat-item"><span class="stat-val">0</span><span class="stat-lbl">Deposit number</span></div>
+          <div class="stat-item"><span class="stat-val" style="color:#f97316;">0</span><span class="stat-lbl">Deposit amount</span></div>
+          <div class="stat-item"><span class="stat-val">0</span><span class="stat-lbl">Number of people making first deposit</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVITATION LINK Button -->
+    <div class="btn-wrap">
+      <button class="btn-blue" onclick="openShareModal()">INVITATION LINK</button>
+    </div>
+
+    <!-- Menu List -->
+    <div class="menu-row" onclick="copyInviteCode()">
+      <div class="menu-left"><span class="menu-icon">📋</span> Copy invitation code</div>
+      <div class="code-copy">713469746016 ❐</div>
+    </div>
+    <div class="menu-row" onclick="alert('Subordinate data records')">
+      <div class="menu-left"><span class="menu-icon">🗂️</span> Subordinate data</div>
+      <span>›</span>
+    </div>
+    <div class="menu-row" onclick="alert('Commission details history')">
+      <div class="menu-left"><span class="menu-icon">💰</span> Commission detail</div>
+      <span>›</span>
+    </div>
+    <div class="menu-row" onclick="alert('Invite friends and earn up to 0.6% daily betting commission!')">
+      <div class="menu-left"><span class="menu-icon">📜</span> Invitation rules</div>
+      <span>›</span>
+    </div>
+    <div class="menu-row" onclick="alert('Connecting to Mumbai Games Agent Support...')">
+      <div class="menu-left"><span class="menu-icon">🎧</span> Agent line customer service</div>
+      <span>›</span>
+    </div>
+    <div class="menu-row" onclick="alert('Rebate ratio: Level 1 (0.6%), Level 2 (0.18%), Level 3 (0.05%)')">
+      <div class="menu-left"><span class="menu-icon">📈</span> Rebate ratio</div>
+      <span>›</span>
+    </div>
+
+    <!-- Promotion Data Summary Card -->
+    <div class="promo-data-card">
+      <div class="pd-title">📊 Promotion data</div>
+      <div class="pd-grid">
+        <div><strong>0</strong><span>This Week</span></div>
+        <div><strong>0</strong><span>Total commission</span></div>
+        <div><strong id="pdDirectSub">0</strong><span>Direct Subordinate</span></div>
+        <div><strong>0</strong><span>Total number of subordinates in the team</span></div>
+      </div>
+    </div>
+
+    <!-- 5-Tab Bottom Navigation -->
+    <div class="bottom-nav">
+      <a href="home.html" class="nav-item">🏠<br>Home</a>
+      <a href="activity.html" class="nav-item">🎁<br>Activity</a>
+      <a href="wheel.html" class="nav-item"><div class="center-wheel">GO</div>Get ₹500</a>
+      <a href="promotion.html" class="nav-item active">💎<br>Promotion</a>
+      <a href="account.html" class="nav-item">👤<br>Account</a>
+    </div>
+
+    <!-- Invitation Link Modal -->
+    <div id="shareModal" class="modal-overlay hidden">
+      <div class="modal-box">
+        <h3 style="color:#0f172a;">Your Mumbai Games Referral Link</h3>
+        <p style="font-size:12px;color:#64748b;margin-top:4px;">Share this link to earn daily commission and unlock Invite Wheel rewards</p>
+        <div class="link-box" id="refLinkDisplay">https://mumbaigames.app</div>
+        <button class="btn-blue" onclick="copyFullLink()">Copy Invitation Link</button>
+        <div style="margin-top:12px;font-size:13px;color:#64748b;cursor:pointer;" onclick="closeShareModal()">Close</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.onload = function() {
+      const baseUrl = window.location.origin + window.location.pathname.replace('promotion.html', 'index.html');
+      document.getElementById('refLinkDisplay').innerText = baseUrl + '?invite=713469746016';
+
+      const firstDeps = localStorage.getItem('mg_directFirstDeposits') || '0';
+      document.getElementById('dirFirstDep').innerText = firstDeps;
+      document.getElementById('dirReg').innerText = firstDeps;
+      document.getElementById('pdDirectSub').innerText = firstDeps;
+    };
+
+    function copyInviteCode() {
+      navigator.clipboard.writeText('713469746016');
+      alert('Invitation Code Copied: 713469746016');
+    }
+
+    function openShareModal() {
+      document.getElementById('shareModal').classList.remove('hidden');
+    }
+    function closeShareModal() {
+      document.getElementById('shareModal').classList.add('hidden');
+    }
+    function copyFullLink() {
+      const link = document.getElementById('refLinkDisplay').innerText;
+      navigator.clipboard.writeText(link);
+      alert('Invitation Link Copied!');
+      closeShareModal();
+    }
+  </script>
+</body>
+</html>
