@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Mumbai Games - Activity</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background: #f4f7fb;
+      color: #1e293b;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      background: #f4f7fb;
+      padding-bottom: calc(95px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+    @media (min-width: 600px) {
+      body { background: #e2e8f0; }
+      .app-shell { max-width: 480px; margin: 0 auto; box-shadow: 0 0 25px rgba(0,0,0,0.1); }
+    }
+    .hidden { display: none !important; }
+
+    /* Top Blue Header Card */
+    .act-header {
+      background: linear-gradient(180deg, #3b82f6, #60a5fa);
+      color: #ffffff;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 20px;
+      text-align: center;
+      border-radius: 0 0 18px 18px;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+    .act-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin: 16px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 0;
+    }
+    .act-stats div span {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .act-stats div strong {
+      display: block;
+      font-size: 22px;
+      margin-top: 4px;
+      font-weight: 800;
+    }
+    .act-detail-pill {
+      background: #ffffff;
+      color: #2563eb;
+      border: none;
+      padding: 8px 30px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    /* 5 Quick Icon Grid */
+    .act-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px 8px;
+      padding: 18px 12px 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .act-item {
+      cursor: pointer;
+    }
+    .act-tile {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 2 Big Cards (Gifts & Attendance Bonus) */
+    .act-cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px;
+    }
+    .act-big-card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+    }
+    .act-card-top {
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+    .act-card-body {
+      padding: 10px 12px 14px;
+    }
+    .act-card-body h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .act-card-body p {
+      font-size: 11px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* Bottom Cricket Promo Banner */
+    .act-promo-banner {
+      margin: 6px 12px 16px;
+      background: linear-gradient(135deg, #091e42, #1d4ed8);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+    .act-promo-banner .top-tag {
+      font-size: 11px;
+      color: #facc15;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .act-promo-banner h2 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin: 2px 0;
+    }
+    .act-promo-banner .sub-tag {
+      font-size: 11px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    /* 5-Tab Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid #e2e8f0;
+      z-index: 40;
+    }
+    .nav-item {
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      text-decoration: none;
+    }
+    .nav-item.active {
+      color: #2563eb;
+      font-weight: 700;
+    }
+    .center-wheel {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      margin: -24px auto 2px;
+      border: 3px solid #fff;
+    }
+
+    /* Gift Code Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .gift-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      margin: 12px 0;
+      font-size: 14px;
+      outline: none;
+    }
+    .btn-blue {
+      width: 100%;
+      background: linear-gradient(90deg, #4285f4, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Blue Header Card -->
+    <div class="act-header">
+      <div class="logo">M Mumbai Games</div>
+      <div class="act-stats">
+        <div>
+          <span>Today's bonus</span>
+          <strong>₹<span id="todayBonus">0.00</span></strong>
+        </div>
+        <div>
+          <span>Total bonus</span>
+          <strong>₹<span id="totalBonus">0.00</span></strong>
+        </div>
+      </div>
+      <button class="act-detail-pill" onclick="alert('Bonus records will appear here after claiming rewards.')">Bonus details</button>
+    </div>
+
+    <!-- 5 Quick Icon Grid -->
+    <div class="act-grid-4">
+      <div class="act-item" onclick="alert('Complete daily betting targets to unlock Activity Awards!')">
+        <div class="act-tile" style="background:linear-gradient(135deg,#fb7185,#e11d48);">🏅</div>
+        Activity Award
+      </div>
+      <div class="act-item" onclick="location.href='promotion.html'">
+        <div class="act-tile" style="background:linear-gradient(135deg,#60a5fa,#2563eb);">👤</div>
+        Invitation bonus
+      </div>
+      <div class="act-item" onclick="alert('Daily betting rebate is automatically credited every morning.')">
+        <div class="act-tile" style="background:linear-gradient(135deg,#fbbf24,#d97706);">💳</div>
+        Betting rebate
+      </div>
+      <div class="act-item" onclick="alert('Hit big multipliers in Slots to win the Super Jackpot!')">
+        <div class="act-tile" style="background:linear-gradient(135deg,#34d399,#059669);">🏆</div>
+        Super Jackpot
+      </div>
+      <div class="act-item" onclick="location.href='wheel.html'">
+        <div class="act-tile" style="background:linear-gradient(135deg,#f87171,#dc2626);">🎡</div>
+        Invite Wheel
+      </div>
+    </div>
+
+    <!-- 2 Big Cards (Gifts & Attendance Bonus) -->
+    <div class="act-cards-2">
+      <div class="act-big-card" onclick="openGiftModal()">
+        <div class="act-card-top" style="background:linear-gradient(135deg,#fecaca,#fca5a5);">🧧</div>
+        <div class="act-card-body">
+          <h4>Gifts</h4>
+          <p>Enter the redemption code to receive gift rewards</p>
+        </div>
+      </div>
+      <div class="act-big-card" onclick="claimAttendance()">
+        <div class="act-card-top" style="background:linear-gradient(135deg,#fef08a,#fde047);">📅</div>
+        <div class="act-card-body">
+          <h4>Attendance bonus</h4>
+          <p>The more consecutive days you sign in, the higher the reward will be.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Cricket Promo Banner -->
+    <div class="act-promo-banner" onclick="location.href='home.html'">
+      <div class="top-tag">MOST POPULAR GAME SITE</div>
+      <h2>INDIA</h2>
+      <div class="sub-tag">STABLE, SAFE &amp; FAST</div>
+    </div>
+
+    <!-- 5-Tab Bottom Navigation -->
+    <div class="bottom-nav">
+      <a href="home.html" class="nav-item">🏠<br>Home</a>
+      <a href="activity.html" class="nav-item active">🎁<br>Activity</a>
+      <a href="wheel.html" class="nav-item"><div class="center-wheel">GO</div>Get ₹500</a>
+      <a href="promotion.html" class="nav-item">💎<br>Promotion</a>
+      <a href="account.html" class="nav-item">👤<br>Account</a>
+    </div>
+
+    <!-- Gift Code Modal -->
+    <div id="giftModal" class="modal-overlay hidden">
+      <div class="modal-box">
+        <h3 style="color:#0f172a;">🧧 Gift Redemption</h3>
+        <p style="font-size:12px;color:#64748b;margin-top:4px;">Enter your Mumbai Games gift code below</p>
+        <input type="text" id="giftCodeInput" class="gift-input" placeholder="Please enter the gift code" />
+        <button class="btn-blue" onclick="redeemGift()">Receive</button>
+        <div style="margin-top:12px;font-size:13px;color:#64748b;cursor:pointer;" onclick="closeGiftModal()">Close</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.onload = function() {
+      const bonus = parseFloat(localStorage.getItem('totalBonus') || '0.00');
+      document.getElementById('todayBonus').innerText = bonus.toFixed(2);
+      document.getElementById('totalBonus').innerText = bonus.toFixed(2);
+    };
+
+    function openGiftModal() {
+      document.getElementById('giftModal').classList.remove('hidden');
+    }
+    function closeGiftModal() {
+      document.getElementById('giftModal').classList.add('hidden');
+    }
+
+    function redeemGift() {
+      const code = document.getElementById('giftCodeInput').value.trim();
+      if (!code) {
+        alert('Please enter a valid gift code.');
+        return;
+      }
+      alert('Invalid or expired gift code. Join our official channel for daily codes!');
+      closeGiftModal();
+    }
+
+    function claimAttendance() {
+      alert('Deposit ₹100 or more today to unlock Day 1 Attendance Bonus!');
+    }
+  </script>
+</body>
+</html>
