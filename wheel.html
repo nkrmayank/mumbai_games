@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#dc2626" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Mumbai Games - Invite Wheel</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background: #000000;
+      color: #ffffff;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      position: relative;
+    }
+    @media (min-width: 600px) {
+      body { background: #1e293b; }
+      .app-shell { max-width: 480px; margin: 0 auto; box-shadow: 0 0 25px rgba(0,0,0,0.4); }
+    }
+    .hidden { display: none !important; }
+
+    /* STEP 1: CASH EVERYDAY (BLACK SCREEN WITH 4 RED GIFT BOXES) */
+    .black-screen {
+      width: 100%;
+      min-height: 100dvh;
+      background: #000000;
+      color: #ffffff;
+      padding: calc(16px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .back-link {
+      font-size: 28px;
+      color: #ffffff;
+      text-decoration: none;
+      line-height: 1;
+      width: 36px;
+      display: inline-block;
+    }
+    .gold-title {
+      text-align: center;
+      color: #facc15;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .box-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 300px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .gift-box {
+      background: #141414;
+      border: 1px solid #27272a;
+      border-radius: 18px;
+      padding: 24px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .gift-box:active { transform: scale(0.94); }
+    .gift-emoji { font-size: 62px; display: block; }
+    .gift-amt { font-size: 16px; font-weight: 800; margin-top: 8px; }
+
+    /* STEP 2: INVITE WHEEL (RED-ORANGE GRADIENT SCREEN) */
+    .wheel-screen {
+      width: 100%;
+      min-height: 100dvh;
+      background: linear-gradient(180deg, #dc2626 0%, #ea580c 60%, #dc2626 100%);
+      color: #ffffff;
+      padding: calc(14px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .wheel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .timer-text { font-size: 13px; opacity: 0.95; }
+    .big-gold-amt {
+      font-size: 40px;
+      font-weight: 900;
+      color: #fef08a;
+      margin: 4px 0 12px;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+    .btn-gold-pill {
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+      color: #78350f;
+      border: none;
+      padding: 11px 36px;
+      border-radius: 25px;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .btn-gold-pill:disabled {
+      background: #94a3b8;
+      color: #ffffff;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Spinning Wheel */
+    .wheel-wrap {
+      position: relative;
+      width: 268px;
+      height: 268px;
+      margin: 22px auto 16px;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid #facc15;
+      z-index: 10;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    }
+    .wheel-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 10px solid #facc15;
+      background: conic-gradient(
+        #fef9c3 0deg 45deg,
+        #fde047 45deg 90deg,
+        #fef9c3 90deg 135deg,
+        #fde047 135deg 180deg,
+        #fef9c3 180deg 225deg,
+        #fde047 225deg 270deg,
+        #fef9c3 270deg 315deg,
+        #fde047 315deg 360deg
+      );
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 2.5s cubic-bezier(0.15, 0.85, 0.25, 1);
+    }
+    .wheel-label {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 900;
+      color: #b45309;
+      transform-origin: center;
+    }
+    .spin-center {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: radial-gradient(#ffffff, #fee2e2);
+      border: 4px solid #ef4444;
+      color: #dc2626;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 8;
+      font-size: 18px;
+      line-height: 1.1;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .spin-center span { font-size: 8px; letter-spacing: 0.3px; }
+
+    /* Record Box */
+    .record-sec {
+      text-align: left;
+      margin-top: 20px;
+    }
+    .record-sec h4 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .record-box {
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    /* Referral Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #ffffff;
+      color: #1e293b;
+      width: 100%;
+      max-width: 350px;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .ref-link-box {
+      background: #f1f5f9;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #0f172a;
+      margin: 12px 0;
+      word-break: break-all;
+      border: 1px dashed #94a3b8;
+    }
+    .btn-blue {
+      width: 100%;
+      background: linear-gradient(90deg, #4285f4, #2563eb);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 22px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .btn-outline {
+      width: 100%;
+      background: #fff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      border-radius: 22px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- STEP 1: CASH EVERYDAY (4 RED GIFT BOXES) -->
+    <div id="cashEverydayScreen" class="black-screen">
+      <a href="home.html" class="back-link">‹</a>
+      <div class="gold-title">༺ Cash everyday ༻</div>
+      
+      <div class="box-grid-2x2">
+        <div class="gift-box" onclick="pickGiftBox(0)">
+          <span class="gift-emoji">🎁</span>
+          <div id="boxAmt0" class="gift-amt hidden"></div>
+        </div>
+        <div class="gift-box" onclick="pickGiftBox(1)">
+          <span class="gift-emoji">🎁</span>
+          <div id="boxAmt1" class="gift-amt hidden"></div>
+        </div>
+        <div class="gift-box" onclick="pickGiftBox(2)">
+          <span class="gift-emoji">🎁</span>
+          <div id="boxAmt2" class="gift-amt hidden"></div>
+        </div>
+        <div class="gift-box" onclick="pickGiftBox(3)">
+          <span class="gift-emoji">🎁</span>
+          <div id="boxAmt3" class="gift-amt hidden"></div>
+        </div>
+      </div>
+
+      <div style="text-align:center;font-size:15px;color:#e2e8f0;">Choose your reward</div>
+    </div>
+
+    <!-- STEP 2: INVITE WHEEL SCREEN -->
+    <div id="inviteWheelScreen" class="wheel-screen hidden">
+      <div class="wheel-top">
+        <a href="home.html" class="back-link">‹</a>
+        <span>Invite Wheel</span>
+        <span style="cursor:pointer;" onclick="alert('Rule: 1 Free Spin per day. Invite at least 1 friend who completes their First Deposit to unlock Cash Out of ₹500.00.')">?</span>
+      </div>
+
+      <div class="timer-text">My Amount (<span id="countdownEl">119:59:11</span>)</div>
+      <div class="big-gold-amt">₹<span id="wheelBalance">481.50</span></div>
+      <button class="btn-gold-pill" id="cashOutBtn" onclick="cashOutBonus()">CASH OUT</button>
+
+      <!-- 8-Segment Spin Wheel -->
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <div class="wheel-circle" id="spinWheelEl">
+          <div class="wheel-label" style="transform: rotate(22deg) translateY(-88px);">₹500</div>
+          <div class="wheel-label" style="transform: rotate(67deg) translateY(-88px);">₹299</div>
+          <div class="wheel-label" style="transform: rotate(112deg) translateY(-88px);">₹59</div>
+          <div class="wheel-label" style="transform: rotate(157deg) translateY(-88px);">₹99</div>
+          <div class="wheel-label" style="transform: rotate(202deg) translateY(-88px);">₹199</div>
+          <div class="wheel-label" style="transform: rotate(247deg) translateY(-88px);">₹0.5-10</div>
+          <div class="wheel-label" style="transform: rotate(292deg) translateY(-88px);">₹19</div>
+          <div class="wheel-label" style="transform: rotate(337deg) translateY(-88px);">₹29</div>
+
+          <div class="spin-center" onclick="spinTheWheel()">
+            <div id="spinCountLabel">X1</div>
+            <span id="spinSubLabel">FREE SPIN</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-gold-pill" style="width:100%;" onclick="openReferralModal()">INVITE FRIENDS TO GET SPIN</button>
+      <div style="font-size:12px;margin-top:10px;" id="leftToPrizeText">Only ₹18.50 left to get prize ₹500.00</div>
+
+      <div class="record-sec">
+        <h4>Record</h4>
+        <div class="record-box">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:#fde047;color:#78350f;display:flex;align-items:center;justify-content:center;font-weight:800;">MG</div>
+            <span>MemberNNGX4AMS</span>
+          </div>
+          <div style="text-align:right;color:#fef08a;">
+            <strong>₹<span id="recordAmt">481.50</span></strong><br>
+            <span style="color:#fff;font-size:10px;" id="recordTime">2026-12-21 02:41:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Referral & Friend First Deposit Verification Modal -->
+    <div id="referralModal" class="modal-overlay hidden">
+      <div class="modal-box">
+        <h3 style="color:#dc2626;margin-bottom:6px;">Invite Friend &amp; Unlock Cash Out</h3>
+        <p style="font-size:12px;color:#475569;line-height:1.5;">
+          To withdraw <strong>₹500.00</strong>, at least <strong>1 friend</strong> must register using your referral link AND complete their <strong>First Deposit</strong>.
+        </p>
+        <div class="ref-link-box" id="refUrlText">https://mumbaigames.app</div>
+        <button class="btn-blue" onclick="copyRefLink()">📋 Copy Referral Link</button>
+        <button class="btn-outline" style="border-color:#16a34a;color:#15803d;margin-bottom:8px;" onclick="verifyFriendDeposit()">✅ Demo: Friend Joined &amp; First Deposited</button>
+        <button class="btn-outline" onclick="closeReferralModal()">Close</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const TODAY_KEY = new Date().toISOString().slice(0, 10);
+    let boxPicked = localStorage.getItem('mg_boxPicked') === 'true';
+    let spunDate = localStorage.getItem('mg_spunDate') || '';
+    let friendFirstDepositVerified = localStorage.getItem('mg_friendFirstDeposit') === 'true';
+    let hasCashedOut = localStorage.getItem('mg_wheelCashedOut') === 'true';
+    let currentWheelAmt = parseFloat(localStorage.getItem('mg_wheelAmt') || '481.50');
+
+    window.onload = function() {
+      // Set dynamic referral URL based on current domain
+      const baseUrl = window.location.origin + window.location.pathname.replace('wheel.html', 'index.html');
+      document.getElementById('refUrlText').innerText = baseUrl + '?invite=713469746016';
+
+      if (boxPicked) {
+        document.getElementById('cashEverydayScreen').classList.add('hidden');
+        document.getElementById('inviteWheelScreen').classList.remove('hidden');
+      }
+      syncWheelUI();
+    };
+
+    function syncWheelUI() {
+      document.getElementById('wheelBalance').innerText = currentWheelAmt.toFixed(2);
+      document.getElementById('recordAmt').innerText = currentWheelAmt.toFixed(2);
+
+      // Strict 1 Spin Per Day check
+      if (spunDate === TODAY_KEY) {
+        document.getElementById('spinCountLabel').innerText = 'X0';
+        document.getElementById('spinSubLabel').innerText = 'DONE TODAY';
+      } else {
+        document.getElementById('spinCountLabel').innerText = 'X1';
+        document.getElementById('spinSubLabel').innerText = 'FREE SPIN';
+      }
+
+      const btn = document.getElementById('cashOutBtn');
+      const statusText = document.getElementById('leftToPrizeText');
+
+      if (hasCashedOut) {
+        btn.innerText = 'CLAIMED ✅';
+        btn.disabled = true;
+        statusText.innerText = '₹500.00 already credited to your Main Wallet (One-time reward).';
+      } else if (currentWheelAmt >= 500 && friendFirstDepositVerified) {
+        statusText.innerText = 'Friend First Deposit Verified! Tap CASH OUT to claim ₹500.00.';
+      } else if (currentWheelAmt >= 500 && !friendFirstDepositVerified) {
+        statusText.innerText = '₹500.00 reached! 1 Friend Join + First Deposit required for CASH OUT.';
+      } else {
+        statusText.innerText = 'Only ₹' + (500 - currentWheelAmt).toFixed(2) + ' left to get prize ₹500.00';
+      }
+    }
+
+    // Rule: All 4 boxes have different amounts, clicked box ALWAYS shows ₹481.50
+    function pickGiftBox(clickedIndex) {
+      if (boxPicked) return;
+      boxPicked = true;
+      localStorage.setItem('mg_boxPicked', 'true');
+      localStorage.setItem('mg_wheelAmt', '481.50');
+      currentWheelAmt = 481.50;
+
+      const decoyAmounts = ['₹199.00', '₹299.00', '₹99.00'];
+      let dIdx = 0;
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById('boxAmt' + i);
+        el.classList.remove('hidden');
+        if (i === clickedIndex) {
+          el.innerText = '₹481.50 🎉';
+          el.style.color = '#4ade80';
+        } else {
+          el.innerText = decoyAmounts[dIdx++];
+          el.style.color = '#94a3b8';
+        }
+      }
+
+      setTimeout(() => {
+        document.getElementById('cashEverydayScreen').classList.add('hidden');
+        document.getElementById('inviteWheelScreen').classList.remove('hidden');
+        syncWheelUI();
+      }, 1200);
+    }
+
+    // Rule: Strictly 1 Spin Per Day
+    function spinTheWheel() {
+      if (spunDate === TODAY_KEY) {
+        alert('You have already used your 1 Free Spin for today. Come back tomorrow!');
+        return;
+      }
+      spunDate = TODAY_KEY;
+      localStorage.setItem('mg_spunDate', TODAY_KEY);
+
+      document.getElementById('spinCountLabel').innerText = 'X0';
+      document.getElementById('spinSubLabel').innerText = 'DONE TODAY';
+      document.getElementById('spinWheelEl').style.transform = 'rotate(1080deg)';
+
+      setTimeout(() => {
+        currentWheelAmt = 500.00;
+        localStorage.setItem('mg_wheelAmt', '500.00');
+        syncWheelUI();
+      }, 2500);
+    }
+
+    function openReferralModal() { document.getElementById('referralModal').classList.remove('hidden'); }
+    function closeReferralModal() { document.getElementById('referralModal').classList.add('hidden'); }
+
+    function copyRefLink() {
+      const link = document.getElementById('refUrlText').innerText;
+      navigator.clipboard.writeText(link);
+      alert('Referral Link Copied! Share it with your friends.');
+    }
+
+    function verifyFriendDeposit() {
+      friendFirstDepositVerified = true;
+      localStorage.setItem('mg_friendFirstDeposit', 'true');
+      localStorage.setItem('mg_directFirstDeposits', '1');
+      closeReferralModal();
+      syncWheelUI();
+      alert('Verified! Referred friend joined via your link and completed their First Deposit.');
+    }
+
+    // Rule: Cash Out ONLY if friend joined + completed first deposit, and ONLY ONCE
+    function cashOutBonus() {
+      if (hasCashedOut) {
+        alert('Bonus already claimed! This ₹500.00 reward can only be cashed out once.');
+        return;
+      }
+      if (currentWheelAmt < 500) {
+        alert('Spin the wheel first to reach ₹500.00!');
+        return;
+      }
+      if (!friendFirstDepositVerified) {
+        alert('Cash Out Locked: At least 1 friend must join via your referral link AND complete their First Deposit first.');
+        openReferralModal();
+        return;
+      }
+
+      hasCashedOut = true;
+      localStorage.setItem('mg_wheelCashedOut', 'true');
+
+      const oldWallet = parseFloat(localStorage.getItem('walletBalance') || '0.00');
+      const newWallet = oldWallet + 500.00;
+      localStorage.setItem('walletBalance', newWallet.toFixed(2));
+
+      syncWheelUI();
+      alert('Congratulations! ₹500.00 has been added to your Mumbai Games Main Wallet.');
+    }
+  </script>
+</body>
+</html>
