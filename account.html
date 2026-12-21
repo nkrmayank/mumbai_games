@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Mumbai Games - Account</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background: #f4f7fb;
+      color: #1e293b;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      background: #f4f7fb;
+      padding-bottom: calc(95px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+    @media (min-width: 600px) {
+      body { background: #e2e8f0; }
+      .app-shell { max-width: 480px; margin: 0 auto; box-shadow: 0 0 25px rgba(0,0,0,0.1); }
+    }
+    .hidden { display: none !important; }
+
+    /* Top Blue Profile Header */
+    .acc-header {
+      background: linear-gradient(180deg, #3b82f6 0%, #60a5fa 100%);
+      color: #ffffff;
+      padding: calc(20px + env(safe-area-inset-top)) 16px 54px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-radius: 0 0 24px 24px;
+    }
+    .avatar-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #fde047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .user-info h3 {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .vip-badge {
+      background: #cbd5e1;
+      color: #334155;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+    .uid-pill {
+      background: #f59e0b;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 6px 0 4px;
+      cursor: pointer;
+    }
+    .last-login { font-size: 11px; opacity: 0.9; }
+
+    /* Overlapping Balance Card */
+    .bal-card {
+      background: #ffffff;
+      margin: -38px 12px 12px;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .bal-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .bal-label { font-size: 12px; color: #64748b; }
+    .bal-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .enter-wallet-btn {
+      background: linear-gradient(90deg, #4285f4, #2563eb);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 4 Quick Wallet Icons */
+    .quick-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      padding-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .q-item { text-decoration: none; color: #334155; cursor: pointer; }
+    .q-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    /* 2x2 History Grid */
+    .hist-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 0 12px 12px;
+    }
+    .hist-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      cursor: pointer;
+    }
+    .h-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .h-text strong { display: block; font-size: 13px; color: #0f172a; }
+    .h-text span { font-size: 10px; color: #64748b; }
+
+    /* Vertical Menu List */
+    .menu-box {
+      background: #ffffff;
+      margin: 0 12px 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+    .menu-row {
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f8fafc;
+      font-size: 14px;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .menu-row:last-child { border-bottom: none; }
+    .m-left { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+
+    /* Service Center 3x2 Grid */
+    .service-card {
+      background: #ffffff;
+      margin: 0 12px 16px;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+    .service-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 8px;
+      text-align: center;
+      font-size: 11px;
+      color: #475569;
+    }
+    .srv-item { cursor: pointer; }
+    .srv-icon { font-size: 22px; margin-bottom: 6px; display: block; }
+
+    /* Log Out Button */
+    .logout-wrap { padding: 0 16px 16px; }
+    .btn-logout {
+      width: 100%;
+      background: #ffffff;
+      color: #2563eb;
+      border: 1px solid #2563eb;
+      padding: 12px;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* 5-Tab Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid #e2e8f0;
+      z-index: 40;
+    }
+    .nav-item { text-align: center; font-size: 11px; color: #64748b; text-decoration: none; }
+    .nav-item.active { color: #2563eb; font-weight: 700; }
+    .center-wheel {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      margin: -24px auto 2px;
+      border: 3px solid #fff;
+    }
+
+    /* 30% EXTRA FIRST DEPOSIT BONUS POPUP MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      color: #1e293b;
+    }
+    .p2-header {
+      text-align: center;
+      padding: 16px 14px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      background: #ffffff;
+    }
+    .p2-header h3 { font-size: 17px; color: #1e293b; font-weight: 800; }
+    .p2-header p { font-size: 12px; color: #64748b; margin-top: 3px; }
+    .p2-list {
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 10px 14px;
+      background: #f8fafc;
+    }
+    .dep-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+    .dep-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .dep-bonus { color: #f97316; font-weight: 800; }
+    .dep-desc { font-size: 11px; color: #64748b; margin-bottom: 10px; line-height: 1.4; }
+    .dep-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .prog-bar {
+      flex: 1;
+      background: #f1f5f9;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 11px;
+      padding: 5px;
+      color: #475569;
+      font-weight: 600;
+    }
+    .btn-dep-sm {
+      border: 1px solid #f97316;
+      color: #f97316;
+      background: #ffffff;
+      padding: 5px 18px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .p2-footer {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border-top: 1px solid #f1f5f9;
+    }
+    .btn-act-sm {
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      color: #ffffff;
+      border: none;
+      padding: 8px 24px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .close-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-top: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Blue Profile Header -->
+    <div class="acc-header">
+      <div class="avatar-circle">🧑</div>
+      <div class="user-info">
+        <h3>MEMBERNNGX4AMS <span class="vip-badge">VIP0</span></h3>
+        <div class="uid-pill" onclick="copyUid()">UID &nbsp;|&nbsp; 9746016 &nbsp; ❐</div>
+        <div class="last-login">Last login: 2026-12-21 05:37:14</div>
+      </div>
+    </div>
+
+    <!-- Overlapping Balance Card -->
+    <div class="bal-card">
+      <div class="bal-top-row">
+        <div>
+          <div class="bal-label">Total balance</div>
+          <div class="bal-value">
+            <span>₹<span id="accWalletBal">0.00</span></span>
+            <span style="font-size:15px;color:#64748b;cursor:pointer;" onclick="refreshBalance()">↻</span>
+          </div>
+        </div>
+        <button class="enter-wallet-btn" onclick="location.href='deposit.html'">Enter wallet</button>
+      </div>
+
+      <!-- 4 Quick Wallet Icons -->
+      <div class="quick-4">
+        <a href="deposit.html" class="q-item">
+          <div class="q-icon" style="background:#fee2e2;color:#dc2626;">👛</div>
+          Wallet
+        </a>
+        <a href="deposit.html" class="q-item">
+          <div class="q-icon" style="background:#ffedd5;color:#ea580c;">💰</div>
+          Deposit
+        </a>
+        <div class="q-item" onclick="alert('Withdraw page will open here')">
+          <div class="q-icon" style="background:#dbeafe;color:#2563eb;">💳</div>
+          Withdraw
+        </div>
+        <div class="q-item" onclick="openBonusPopup()">
+          <div class="q-icon" style="background:#dcfce7;color:#16a34a;">👑</div>
+          VIP
+        </div>
+      </div>
+    </div>
+
+    <!-- 2x2 History Cards -->
+    <div class="hist-grid-2x2">
+      <div class="hist-card" onclick="alert('Game History records')">
+        <div class="h-icon" style="background:#dbeafe;color:#2563eb;">🎮</div>
+        <div class="h-text"><strong>Game History</strong><span>My game history</span></div>
+      </div>
+      <div class="hist-card" onclick="alert('Transaction History records')">
+        <div class="h-icon" style="background:#dcfce7;color:#16a34a;">📄</div>
+        <div class="h-text"><strong>Transaction</strong><span>My transaction history</span></div>
+      </div>
+      <div class="hist-card" onclick="location.href='deposit.html'">
+        <div class="h-icon" style="background:#fee2e2;color:#dc2626;">📥</div>
+        <div class="h-text"><strong>Deposit</strong><span>My deposit history</span></div>
+      </div>
+      <div class="hist-card" onclick="alert('Withdraw History records')">
+        <div class="h-icon" style="background:#ffedd5;color:#ea580c;">📤</div>
+        <div class="h-text"><strong>Withdraw</strong><span>My withdraw history</span></div>
+      </div>
+    </div>
+
+    <!-- Vertical Menu List -->
+    <div class="menu-box">
+      <div class="menu-row" onclick="alert('No new notifications')">
+        <div class="m-left"><span style="color:#2563eb;">🔔</span> Notification</div>
+        <span>›</span>
+      </div>
+      <div class="menu-row" onclick="location.href='activity.html'">
+        <div class="m-left"><span style="color:#ef4444;">🎁</span> Gifts</div>
+        <span>›</span>
+      </div>
+      <div class="menu-row" onclick="openBonusPopup()">
+        <div class="m-left"><span style="color:#f59e0b;">🎟️</span> My Top-Up Coupons (30% Bonus)</div>
+        <span>›</span>
+      </div>
+      <div class="menu-row" onclick="alert('Game Statistics')">
+        <div class="m-left"><span style="color:#10b981;">📊</span> Game statistics</div>
+        <span>›</span>
+      </div>
+      <div class="menu-row" onclick="alert('Language: English')">
+        <div class="m-left"><span style="color:#3b82f6;">🌐</span> Language</div>
+        <span style="font-size:12px;color:#64748b;">English ›</span>
+      </div>
+    </div>
+
+    <!-- Service Center -->
+    <div class="service-card">
+      <h4>Service center</h4>
+      <div class="srv-grid">
+        <div class="srv-item" onclick="alert('Account Settings')"><span class="srv-icon">⚙️</span>Settings</div>
+        <div class="srv-item" onclick="alert('Submit Feedback')"><span class="srv-icon">📝</span>Feedback</div>
+        <div class="srv-item" onclick="alert('Official Announcements')"><span class="srv-icon">📢</span>Announcement</div>
+        <div class="srv-item" onclick="alert('Connecting to Mumbai Games Customer Service...')"><span class="srv-icon">🎧</span>Customer Service</div>
+        <div class="srv-item" onclick="alert('Beginner Guide')"><span class="srv-icon">📖</span>Beginner's Guide</div>
+        <div class="srv-item" onclick="alert('Mumbai Games Official Platform')"><span class="srv-icon">ℹ️</span>About us</div>
+      </div>
+    </div>
+
+    <!-- Log Out Button -->
+    <div class="logout-wrap">
+      <button class="btn-logout" onclick="logoutUser()">⏻ Log out</button>
+    </div>
+
+    <!-- 5-Tab Bottom Navigation -->
+    <div class="bottom-nav">
+      <a href="home.html" class="nav-item">🏠<br>Home</a>
+      <a href="activity.html" class="nav-item">🎁<br>Activity</a>
+      <a href="wheel.html" class="nav-item"><div class="center-wheel">GO</div>Get ₹500</a>
+      <a href="promotion.html" class="nav-item">💎<br>Promotion</a>
+      <a href="account.html" class="nav-item active">👤<br>Account</a>
+    </div>
+
+    <!-- 30% EXTRA FIRST DEPOSIT BONUS POPUP (OPENS AUTOMATICALLY ON ACCOUNT CLICK) -->
+    <div id="accBonusModal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="p2-header">
+          <h3>Extra first deposit bonus</h3>
+          <p>Get flat 30% extra bonus • Each account can only receive rewards once</p>
+        </div>
+        <div class="p2-list">
+          <div class="dep-card">
+            <div class="dep-top"><span>First deposit 30000</span><span class="dep-bonus">+ ₹9,000.00</span></div>
+            <div class="dep-desc">Deposit 30000 for the first time and you will receive 9000 (30%) bonus</div>
+            <div class="dep-bottom"><div class="prog-bar">0/30000</div><a href="deposit.html" class="btn-dep-sm">Deposit</a></div>
+          </div>
+          <div class="dep-card">
+            <div class="dep-top"><span>First deposit 10000</span><span class="dep-bonus">+ ₹3,000.00</span></div>
+            <div class="dep-desc">Deposit 10000 for the first time and you will receive 3000 (30%) bonus</div>
+            <div class="dep-bottom"><div class="prog-bar">0/10000</div><a href="deposit.html" class="btn-dep-sm">Deposit</a></div>
+          </div>
+          <div class="dep-card">
+            <div class="dep-top"><span>First deposit 5000</span><span class="dep-bonus">+ ₹1,500.00</span></div>
+            <div class="dep-desc">Deposit 5000 for the first time and you will receive 1500 (30%) bonus</div>
+            <div class="dep-bottom"><div class="prog-bar">0/5000</div><a href="deposit.html" class="btn-dep-sm">Deposit</a></div>
+          </div>
+          <div class="dep-card">
+            <div class="dep-top"><span>First deposit 3000</span><span class="dep-bonus">+ ₹900.00</span></div>
+            <div class="dep-desc">Deposit 3000 for the first time and you will receive 900 (30%) bonus</div>
+            <div class="dep-bottom"><div class="prog-bar">0/3000</div><a href="deposit.html" class="btn-dep-sm">Deposit</a></div>
+          </div>
+          <div class="dep-card">
+            <div class="dep-top"><span>First deposit 1000</span><span class="dep-bonus">+ ₹300.00</span></div>
+            <div class="dep-desc">Deposit 1000 for the first time and you will receive 300 (30%) bonus</div>
+            <div class="dep-bottom"><div class="prog-bar">0/1000</div><a href="deposit.html" class="btn-dep-sm">Deposit</a></div>
+          </div>
+          <div class="dep-card">
+            <div class="dep-top"><span>First deposit 500</span><span class="dep-bonus">+ ₹150.00</span></div>
+            <div class="dep-desc">Deposit 500 for the first time and you will receive 150 (30%) bonus</div>
+            <div class="dep-bottom"><div class="prog-bar">0/500</div><a href="deposit.html" class="btn-dep-sm">Deposit</a></div>
+          </div>
+          <div class="dep-card">
+            <div class="dep-top"><span>First deposit 100</span><span class="dep-bonus">+ ₹30.00</span></div>
+            <div class="dep-desc">Deposit 100 for the first time and you will receive 30 (30%) bonus</div>
+            <div class="dep-bottom"><div class="prog-bar">0/100</div><a href="deposit.html" class="btn-dep-sm">Deposit</a></div>
+          </div>
+        </div>
+        <div class="p2-footer">
+          <label style="font-size:12px;color:#64748b;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="noRemindCheck" /> No more reminders today
+          </label>
+          <button class="btn-act-sm" onclick="location.href='activity.html'">Activity</button>
+        </div>
+      </div>
+      <div class="close-circle" onclick="closeBonusPopup()">✕</div>
+    </div>
+  </div>
+
+  <script>
+    const TODAY_STR = new Date().toISOString().slice(0, 10);
+
+    window.onload = function() {
+      refreshBalance();
+      // Check if user selected "No more reminders today"
+      if (localStorage.getItem('mg_hideAccBonusDate') === TODAY_STR) {
+        document.getElementById('accBonusModal').classList.add('hidden');
+      }
+    };
+
+    function openBonusPopup() {
+      document.getElementById('accBonusModal').classList.remove('hidden');
+    }
+
+    function closeBonusPopup() {
+      if (document.getElementById('noRemindCheck').checked) {
+        localStorage.setItem('mg_hideAccBonusDate', TODAY_STR);
+      }
+      document.getElementById('accBonusModal').classList.add('hidden');
+    }
+
+    function refreshBalance() {
+      const bal = parseFloat(localStorage.getItem('walletBalance') || '0.00');
+      document.getElementById('accWalletBal').innerText = bal.toFixed(2);
+    }
+
+    function copyUid() {
+      navigator.clipboard.writeText('9746016');
+      alert('UID Copied: 9746016');
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('userPhone');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
